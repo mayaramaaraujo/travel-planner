@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { Input } from "../../components/Input";
 import { Button } from "../../components/Button";
+import { useSignInController } from "./useSignInController";
 
 export function SignIn() {
+  const { handleSubmit, register, errors } = useSignInController();
+
   return (
     <>
       <header className="flex flex-col items-center gap-4">
@@ -11,9 +14,21 @@ export function SignIn() {
           Pick up where you left off, your trips, dreams, and plans are waiting for you.
         </p>
       </header>
-      <form className="flex flex-col gap-2 my-4">
-        <Input name="email" type="email" placeholder="Email" />
-        <Input name="password" type="password" placeholder="Password" />
+      <form onSubmit={handleSubmit} className="flex flex-col gap-2 my-4">
+        <Input
+          type="email"
+          placeholder="Email"
+          {...register("email")}
+          error={errors.email?.message}
+        />
+
+        <Input
+          type="password"
+          placeholder="Password"
+          {...register("password")}
+          error={errors.password?.message}
+        />
+
         <Button type="submit">Continue my journey</Button>
       </form>
       <footer className="text-xs text-center">
