@@ -1,11 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import z from "zod";
+import { authService } from "../../../app/services/authService";
 
 const schema = z.object({
   fullName: z.string().nonempty(),
   email: z.email(),
-  password: z.string().min(8),
+  password: z.string().min(8, "Password must be at least 8 characters long."),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -19,8 +20,9 @@ export function useSignUpController() {
     resolver: zodResolver(schema),
   });
 
-  const handleSubmit = hookFormHandleSubmit((data) => {
-    console.log("chama a api:", data);
+  const handleSubmit = hookFormHandleSubmit(async (data) => {
+    const { accessToken } = await authService.signUp(data);
+    localStorage.setItem("accessToken", accessToken);
   });
 
   return { handleSubmit, register, errors };
