@@ -2,6 +2,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import z from "zod";
 import { authService } from "../../../app/services/authService";
+import { useMutation } from "@tanstack/react-query";
+import type { SignInParams } from "../../../app/services/authService/signIn";
+import toast from "react-hot-toast";
 
 const schema = z.object({
   email: z.email(),
@@ -19,10 +22,19 @@ export function useSignInController() {
     resolver: zodResolver(schema),
   });
 
-  const handleSubmit = hookFormHandleSubmit(async (data) => {
-    const { accessToken } = await authService.signIn(data);
-    localStorage.setItem("accessToken", accessToken);
+  const { isPending, mutateAsync } = useMutation({
+    mutationFn: async (data: SignInParams) => {
+      return authService.signIn(data);
+    },
   });
 
-  return { handleSubmit, register, errors };
+  const handleSubmit = hookFormHandleSubmit(async (data) => {
+    try {
+      const { accessToken } = await mutateAsync(data);
+    } catch {
+      toast.error("Something went wrong.");
+    }
+  });
+
+  return { handleSubmit, register, errors, isPending };
 }

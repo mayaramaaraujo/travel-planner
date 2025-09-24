@@ -4,7 +4,7 @@ import { Input } from "../../components/Input";
 import { useSignUpController } from "./useSignUpController";
 
 export function SignUp() {
-  const { register, errors, handleSubmit } = useSignUpController();
+  const { register, errors, handleSubmit, isPending } = useSignUpController();
 
   return (
     <>
@@ -39,7 +39,9 @@ export function SignUp() {
           error={errors.password?.message}
         />
 
-        <Button type="submit">Start my adventure</Button>
+        <Button type="submit" isPending={isPending}>
+          Start my adventure
+        </Button>
       </form>
       <footer className="text-xs text-center">
         Already have an account?{" "}

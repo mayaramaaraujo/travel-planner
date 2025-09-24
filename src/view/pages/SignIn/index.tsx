@@ -4,7 +4,7 @@ import { Button } from "../../components/Button";
 import { useSignInController } from "./useSignInController";
 
 export function SignIn() {
-  const { handleSubmit, register, errors } = useSignInController();
+  const { handleSubmit, register, errors, isPending } = useSignInController();
 
   return (
     <>
@@ -29,7 +29,9 @@ export function SignIn() {
           error={errors.password?.message}
         />
 
-        <Button type="submit">Continue my journey</Button>
+        <Button type="submit" isPending={isPending}>
+          Continue my journey
+        </Button>
       </form>
       <footer className="text-xs text-center">
         <p>

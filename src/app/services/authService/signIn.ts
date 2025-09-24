@@ -1,11 +1,15 @@
 import { httpClient } from "../httpClient";
 
-interface SignInParams {
+export interface SignInParams {
   email: string;
   password: string;
 }
 
+export interface SignInResponse {
+  accessToken: string;
+}
+
 export async function signIn(params: SignInParams) {
-  const { data } = await httpClient.post<{ accessToken: string }>("/auth/sign-in", params);
+  const { data } = await httpClient.post<SignInResponse>("/auth/sign-in", params);
   return data;
 }
