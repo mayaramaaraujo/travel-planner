@@ -11,7 +11,7 @@ export function Button({ className, isPending, disabled, children, ...props }: B
     <button
       {...props}
       className={cn(
-        "bg-teal-800 hover:bg-teal-700 active:bg-teal-900 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 transition-all px-6 h-12 rounded-2xl text-white font-medium flex items-center justify-center",
+        "bg-teal-800 hover:bg-teal-700 active:bg-teal-900 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 transition-all px-6 h-12 rounded-2xl text-white font-medium flex items-center justify-center cursor-pointer",
         className,
       )}
       disabled={disabled || isPending}

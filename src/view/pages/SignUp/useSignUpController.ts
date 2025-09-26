@@ -5,6 +5,7 @@ import { authService } from "../../../app/services/authService";
 import { useMutation } from "@tanstack/react-query";
 import type { SignUpParams } from "../../../app/services/authService/signUp";
 import toast from "react-hot-toast";
+import { useAuth } from "../../../app/hooks/useAuth";
 
 const schema = z.object({
   fullName: z.string().nonempty(),
@@ -29,9 +30,12 @@ export function useSignUpController() {
     },
   });
 
+  const { signIn } = useAuth();
+
   const handleSubmit = hookFormHandleSubmit(async (data) => {
     try {
       const { accessToken } = await mutateAsync(data);
+      signIn(accessToken);
     } catch {
       toast.error("Something went wrong.");
     }
