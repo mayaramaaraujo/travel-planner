@@ -9,10 +9,10 @@ export function SignUp() {
   return (
     <>
       <header className="flex flex-col items-center gap-4">
-        <h2 className="text-xl font-bold text-secondary-900">
+        <h2 className="text-xl font-bold text-secondary-foreground">
           Every great journey begins with a plan 🌍
         </h2>
-        <p className="text-center text-secondary-800">
+        <p className="text-center text-secondary-900">
           Turn your travel dreams into reality. Create your account and start organizing
           unforgettable adventures.
         </p>
@@ -43,7 +43,7 @@ export function SignUp() {
           Start my adventure
         </Button>
       </form>
-      <footer className="text-xs text-center text-secondary-800">
+      <footer className="text-xs text-center text-secondary-900">
         Already have an account?{" "}
         <Link
           className="font-bold text-primary-600 hover:text-primary-500 active:text-primary-700"

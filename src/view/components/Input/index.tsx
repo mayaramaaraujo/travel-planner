@@ -19,7 +19,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           name={name}
           id={inputId}
           className={cn(
-            "w-full bg-white rounded-lg border border-secondary-500 px-3 h-[52px] pt-4 text-secondary-800 peer placeholder-shown:pt-0 focus:border-secondary-800 focus:border-2 transition-all outline-none",
+            "w-full bg-white rounded-lg border border-secondary-500 px-3 h-[52px] pt-4 text-secondary-900 peer placeholder-shown:pt-0 focus:border-secondary-800 focus:border-2 transition-all outline-none",
             error && "border-destructive focus:border-destructive",
             className,
           )}
@@ -27,7 +27,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         />
         <label
           htmlFor={inputId}
-          className="absolute text-xs left-[13px] top-2 pointer-events-none text-secondary-700 peer-placeholder-shown:text-base peer-placeholder-shown:top-3.5 transition-all"
+          className="absolute text-xs left-[13px] top-2 pointer-events-none text-secondary-800 peer-placeholder-shown:text-base peer-placeholder-shown:top-3.5 transition-all"
         >
           {placeholder}
         </label>
