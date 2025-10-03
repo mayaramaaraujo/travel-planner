@@ -1,1 +1,96 @@
 @import "tailwindcss";
+
+@theme {
+  /* Backgrounds & Foregrounds */
+  --color-background: light-dark(#faf5fb, #11151a);
+  --color-foreground: light-dark(#281e2e, #f5f9fc);
+  --color-card: light-dark(#ffffff, #16191f);
+  --color-card-foreground: light-dark(#281e2e, #f5f9fc);
+
+  /* Brand Colors */
+  --color-primary-50: light-dark(#ecfafa, #0a1b1b);
+  --color-primary-100: light-dark(#d4f4f4, #0f2828);
+  --color-primary-200: light-dark(#a9e9e9, #1a4040);
+  --color-primary-300: light-dark(#7ddede, #206161);
+  --color-primary-400: light-dark(#52d3d3, #28a3a3);
+  --color-primary-500: light-dark(#28b5b5, #33d1d1);
+  --color-primary-600: light-dark(#1f8f8f, #5edada);
+  --color-primary-700: light-dark(#176b6b, #89e3e3);
+  --color-primary-800: light-dark(#0f4747, #b4ecec);
+  --color-primary-900: light-dark(#072323, #dff6f6);
+  --color-primary: light-dark(#28b5b5, #33d1d1);
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary-50: light-dark(#fdfcfd, #0a0c0d);
+  --color-secondary-100: light-dark(#f9f6f9, #14171a);
+  --color-secondary-200: light-dark(#f2e8f2, #20252b);
+  --color-secondary-300: light-dark(#e6d9e6, #303740);
+  --color-secondary-400: light-dark(#d9cad9, #404955);
+  --color-secondary-500: light-dark(#ccbbcc, #505b6a);
+  --color-secondary-600: light-dark(#bfacbf, #606d7f);
+  --color-secondary-700: light-dark(#9f8d9f, #7a8799);
+  --color-secondary-800: light-dark(#7f6e7f, #a5b1c0);
+  --color-secondary-900: light-dark(#5f4e5f, #d0d9e5);
+  --color-secondary: light-dark(#f2e8f2, #20252b);
+  --color-secondary-foreground: light-dark(#281e2e, #f5f9fc);
+
+  --color-accent-50: light-dark(#fef3f9, #1f0513);
+  --color-accent-100: light-dark(#fce6f2, #330920);
+  --color-accent-200: light-dark(#f9cde5, #661240);
+  --color-accent-300: light-dark(#f5b4d1, #991b60);
+  --color-accent-400: light-dark(#f29bc3, #cc2480);
+  --color-accent-500: light-dark(#ee5ba5, #ee5ba5);
+  --color-accent-600: light-dark(#e5338a, #f175b7);
+  --color-accent-700: light-dark(#c81f6e, #f58fc9);
+  --color-accent-800: light-dark(#a01856, #f8a9db);
+  --color-accent-900: light-dark(#500c2b, #fcc3ed);
+  --color-accent: #ee5ba5;
+  --color-accent-foreground: #ffffff;
+
+  --color-purple-50: light-dark(#f5edff, #150626);
+  --color-purple-100: light-dark(#ead6fe, #210a3d);
+  --color-purple-200: light-dark(#d6aefe, #3b1369);
+  --color-purple-300: light-dark(#c185fd, #561d95);
+  --color-purple-400: light-dark(#ad5dfc, #7026c1);
+  --color-purple-500: light-dark(#9333ea, #a855f7);
+  --color-purple-600: light-dark(#7b29bc, #ba6ff9);
+  --color-purple-700: light-dark(#5e1f8e, #cc89fa);
+  --color-purple-800: light-dark(#401560, #dda3fc);
+  --color-purple-900: light-dark(#200a30, #edbdfd);
+  --color-purple: light-dark(#9333ea, #a855f7);
+  --color-purple-foreground: #ffffff;
+
+  /* Status Colors */
+  --color-success-100: light-dark(#d2f5ed, #0a2a23);
+  --color-success-200: light-dark(#a5eadb, #135446);
+  --color-success-300: light-dark(#78e0c9, #1c7e69);
+  --color-success: light-dark(#23b896, #26d49f);
+
+  --color-warning-100: light-dark(#feeae3, #331610);
+  --color-warning-200: light-dark(#fed5c7, #662c20);
+  --color-warning-300: light-dark(#fdc0ab, #994230);
+  --color-warning: light-dark(#f87d5b, #fa9575);
+
+  --color-destructive-100: light-dark(#fee5e5, #330d0d);
+  --color-destructive-200: light-dark(#fdcbcb, #661a1a);
+  --color-destructive-300: light-dark(#fbb1b1, #992727);
+  --color-destructive: #e53e3e;
+
+  /* UI Elements */
+  --color-muted: light-dark(#f3eff3, #1a1e25);
+  --color-muted-foreground: light-dark(#6e6373, #8c9bb0);
+  --color-border: light-dark(#e6d9e6, #2b3139);
+  --color-input: light-dark(#f0e5f0, #20252b);
+
+  --color-ring-50: light-dark(#ecfafa, #0a1b1b);
+  --color-ring-100: light-dark(#d4f4f4, #0f2828);
+  --color-ring-200: light-dark(#a9e9e9, #1a4040);
+  --color-ring-300: light-dark(#7ddede, #206161);
+  --color-ring-400: light-dark(#52d3d3, #28a3a3);
+  --color-ring-500: light-dark(#28b5b5, #33d1d1);
+  --color-ring-600: light-dark(#1f8f8f, #5edada);
+  --color-ring-700: light-dark(#176b6b, #89e3e3);
+  --color-ring-800: light-dark(#0f4747, #b4ecec);
+  --color-ring-900: light-dark(#072323, #dff6f6);
+  --color-ring: light-dark(#28b5b5, #33d1d1);
+}

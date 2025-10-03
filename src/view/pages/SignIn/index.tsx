@@ -9,8 +9,8 @@ export function SignIn() {
   return (
     <>
       <header className="flex flex-col items-center gap-4">
-        <h2 className="text-xl font-bold text-gray-700">Your journey continues here</h2>
-        <p className="text-center">
+        <h2 className="text-xl font-bold text-secondary-900">Your journey continues here</h2>
+        <p className="text-center text-secondary-800">
           Pick up where you left off, your trips, dreams, and plans are waiting for you.
         </p>
       </header>
@@ -33,11 +33,11 @@ export function SignIn() {
           Continue my journey
         </Button>
       </form>
-      <footer className="text-xs text-center">
+      <footer className="text-xs text-center text-secondary-800">
         <p>
           New here?{" "}
           <Link
-            className="font-bold text-teal-600 hover:text-teal-500 active:text-teal-700"
+            className="font-bold text-primary-600 hover:text-primary-500 active:text-primary-700"
             to={"/sign-up"}
           >
             Create your account

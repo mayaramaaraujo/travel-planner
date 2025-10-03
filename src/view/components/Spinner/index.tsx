@@ -10,7 +10,7 @@ export function Spinner({ className, ...props }: SpinnerProps) {
       {...props}
       aria-hidden="true"
       className={cn(
-        "w-8 h-8 text-gray-300 animate-spin dark:text-gray-400 fill-teal-600",
+        "w-8 h-8 text-secondary-300 animate-spin dark:text-secondary-400 fill-primary-600",
         className,
       )}
       viewBox="0 0 100 101"
