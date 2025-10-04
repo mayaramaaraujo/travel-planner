@@ -1,0 +1,19 @@
+import { cn } from "../../../app/utils/cn";
+
+interface LogoProps {
+  className?: string;
+}
+
+export function Logo({ className, ...props }: LogoProps) {
+  return (
+    <h1
+      className={cn(
+        "text-3xl lg:text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent p-4",
+        className,
+      )}
+      {...props}
+    >
+      Travel Planner
+    </h1>
+  );
+}

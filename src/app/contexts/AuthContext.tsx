@@ -3,11 +3,13 @@ import { localStorageKeys } from "../config/localStorageKeys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { usersService } from "../services/usersService";
 import { Splash } from "../../view/components/Splash";
+import type { MeResponse } from "../services/usersService/me";
 
 interface AuthContextValue {
   signedIn: boolean;
   signIn(accessToken: string): void;
   signOut(): void;
+  user: MeResponse | undefined;
 }
 
 export const AuthContext = createContext({} as AuthContextValue);
@@ -19,7 +21,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return !!storedAccessToken;
   });
 
-  const { isError, isFetching, isSuccess } = useQuery({
+  const { isError, isFetching, isSuccess, data } = useQuery({
     queryKey: ["users", "me"],
     queryFn: () => usersService.me(),
     enabled: signedIn,
@@ -50,7 +52,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ signedIn: isSuccess && signedIn, signIn, signOut }}>
+    <AuthContext.Provider value={{ signedIn: isSuccess && signedIn, signIn, signOut, user: data }}>
       {children}
     </AuthContext.Provider>
   );
