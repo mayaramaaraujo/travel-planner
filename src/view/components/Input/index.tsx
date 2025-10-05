@@ -40,7 +40,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           className={cn(
             "w-full bg-background rounded-lg border border-secondary-500 px-3 h-[52px] pt-4 text-secondary-900 peer placeholder-shown:pt-0 focus:border-secondary-800 focus:border-2 transition-all outline-none",
             error && "border-destructive focus:border-destructive",
-            LeftIcon && "pl-10",
+            LeftIcon && "pl-9.5",
             RightIcon && "pr-10",
             className,
           )}
