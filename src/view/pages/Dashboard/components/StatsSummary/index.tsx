@@ -1,7 +1,19 @@
 import { RocketIcon, GlobeIcon, TokensIcon, StarIcon } from "@radix-ui/react-icons";
 import { formatCurrency } from "../../../../../app/utils/formatCurrency";
 
-export function StatsSummary() {
+interface StatsSummaryProps {
+  totalTrips: number;
+  totalBudget: number;
+  totalDestinations: number;
+  totalExperiences: number;
+}
+
+export function StatsSummary({
+  totalTrips,
+  totalBudget,
+  totalDestinations,
+  totalExperiences,
+}: StatsSummaryProps) {
   return (
     <div className="grid grid-cols-2 gap-2 text-sm lg:text-base lg:grid-cols-4">
       <div className="flex items-center gap-2 p-2.5 rounded-xl bg-secondary-50 shadow-sm lg:p-5">
@@ -10,7 +22,7 @@ export function StatsSummary() {
         </div>
         <div>
           <h1>Total trips</h1>
-          <p className="font-bold">10</p>
+          <p className="font-bold">{totalTrips}</p>
         </div>
       </div>
 
@@ -20,7 +32,7 @@ export function StatsSummary() {
         </div>
         <div>
           <h1>Destinations</h1>
-          <p className="font-bold">10</p>
+          <p className="font-bold">{totalDestinations}</p>
         </div>
       </div>
 
@@ -30,7 +42,7 @@ export function StatsSummary() {
         </div>
         <div>
           <h1>Total budget</h1>
-          <p className="font-bold">{formatCurrency("pt-br", "BRL", 10)}</p>
+          <p className="font-bold">{formatCurrency("pt-br", "BRL", totalBudget)}</p>
         </div>
       </div>
 
@@ -40,7 +52,7 @@ export function StatsSummary() {
         </div>
         <div>
           <h1>Experiences</h1>
-          <p className="font-bold">10</p>
+          <p className="font-bold">{totalExperiences}</p>
         </div>
       </div>
     </div>

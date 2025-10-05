@@ -5,7 +5,7 @@ import { DashboardProvider } from "../../../app/contexts/DashboardContext";
 import { useDashboardController } from "./useDashboardController";
 
 export function Dashboard() {
-  const { navigateToNewTrip } = useDashboardController();
+  const { navigateToNewTrip, trips } = useDashboardController();
 
   return (
     <DashboardProvider>
@@ -27,7 +27,12 @@ export function Dashboard() {
           </div>
         </div>
 
-        <StatsSummary />
+        <StatsSummary
+          totalTrips={trips ? trips.length : 0}
+          totalBudget={0}
+          totalDestinations={0}
+          totalExperiences={0}
+        />
       </main>
     </DashboardProvider>
   );

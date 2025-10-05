@@ -3,7 +3,7 @@ import { localStorageKeys } from "../config/localStorageKeys";
 
 interface ThemeContextValue {
   isDark: boolean;
-  toggle(): void;
+  themeToggle(): void;
 }
 
 export const ThemeContext = createContext({} as ThemeContextValue);
@@ -20,9 +20,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem(localStorageKeys.THEME, isDark ? "dark" : "light");
   }, [isDark]);
 
-  const toggle = () => {
+  const themeToggle = () => {
     setIsDark((prev) => !prev);
   };
 
-  return <ThemeContext.Provider value={{ isDark, toggle }}>{children}</ThemeContext.Provider>;
+  return <ThemeContext.Provider value={{ isDark, themeToggle }}>{children}</ThemeContext.Provider>;
 }

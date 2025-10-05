@@ -1,11 +1,11 @@
 import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
 import { Avatar } from "../../components/Avatar";
 import { Logo } from "../../components/Logo";
-import { useHeaderController } from "./useHeaderController";
+import { useMainController } from "./useMainController";
 import { Outlet } from "react-router-dom";
 
 export function MainLayout() {
-  const { userInitials, isDark, toggle } = useHeaderController();
+  const { userInitials, isDark, themeToggle } = useMainController();
 
   return (
     <div className="flex flex-col h-full bg-background">
@@ -17,12 +17,12 @@ export function MainLayout() {
               {isDark ? (
                 <SunIcon
                   className="w-6 h-6 text-secondary-800 cursor-pointer hover:text-secondary-800 transition-all"
-                  onClick={toggle}
+                  onClick={themeToggle}
                 />
               ) : (
                 <MoonIcon
                   className="w-6 h-6 text-secondary-800 cursor-pointer hover:text-secondary-800 transition-all"
-                  onClick={toggle}
+                  onClick={themeToggle}
                 />
               )}
               <Avatar userInitials={userInitials} />
