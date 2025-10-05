@@ -19,11 +19,16 @@ export function YourProvider({ children }: { children: React.ReactNode }) {
     // Side effects here
   }, [state]);
 
-  return <YourContext.Provider value={{ value: state, action: () => {} }}>{children}</YourContext.Provider>;
+  return (
+    <YourContext.Provider value={{ value: state, action: () => {} }}>
+      {children}
+    </YourContext.Provider>
+  );
 }
 ```
 
 Hook:
+
 ```typescript
 import { useContext } from "react";
 import { YourContext } from "../contexts/YourContext";
@@ -38,6 +43,7 @@ export function useYour() {
 Always use hooks inside controllers, not directly in view components.
 
 **Controller** (`usePageController.ts`):
+
 ```typescript
 export function usePageController() {
   const data = useCustomHook();
@@ -47,6 +53,7 @@ export function usePageController() {
 ```
 
 **View** (`index.tsx`):
+
 ```typescript
 export function Page() {
   const { data } = usePageController();

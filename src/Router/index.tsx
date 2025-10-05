@@ -4,6 +4,8 @@ import { SignIn } from "../view/pages/SignIn";
 import { SignUp } from "../view/pages/SignUp";
 import { Dashboard } from "../view/pages/Dashboard";
 import { AuthLayout } from "../view/layouts/AuthLayout";
+import { MainLayout } from "../view/layouts/MainLayout";
+import NewTrip from "../view/pages/NewTrip";
 
 export function Router() {
   return (
@@ -17,7 +19,10 @@ export function Router() {
         </Route>
 
         <Route element={<AuthGuard isPrivate />}>
-          <Route path="/" element={<Dashboard />} />
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/new-trip" element={<NewTrip />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

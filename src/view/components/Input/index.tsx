@@ -26,7 +26,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const inputId = id ?? name;
 
     return (
-      <div className="relative">
+      <div className="relative w-full">
         {LeftIcon && (
           <div className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary-600">
             <LeftIcon className="w-5 h-5" />
