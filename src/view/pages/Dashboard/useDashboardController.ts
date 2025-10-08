@@ -12,7 +12,6 @@ export function useDashboardController() {
   const { isError, isFetching, isSuccess, data } = useQuery({
     queryKey: ["trips", "list"],
     queryFn: () => tripsService.listTrips(),
-    staleTime: Infinity,
   });
 
   return { navigateToNewTrip, isError, isFetching, data, isSuccess, trips: data };

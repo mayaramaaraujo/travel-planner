@@ -5,10 +5,12 @@ import PlaneIcon from "../../components/icons/PlaneIcon";
 import { Input } from "../../components/Input";
 import { useNewTripController } from "./useNewTripController";
 import { useNavigate } from "react-router-dom";
+import { Controller } from "react-hook-form";
+import { DateInput } from "../../components/DateInput";
 
 export default function NewTrip() {
   const navigate = useNavigate();
-  const { register, isPending, handleSubmit, errors } = useNewTripController();
+  const { register, isPending, handleSubmit, errors, control } = useNewTripController();
 
   return (
     <div>
@@ -63,18 +65,32 @@ export default function NewTrip() {
           </div>
 
           <div className="flex gap-4">
-            <Input
-              type="text"
-              placeholder="Start Date (ex.: 2025-12-31)"
-              error={errors.startDate?.message}
-              {...register("startDate")}
+            <Controller
+              name="startDate"
+              control={control}
+              render={({ field, fieldState }) => (
+                <DateInput
+                  name={field.name}
+                  placeholder="Start Date"
+                  value={field.value}
+                  onChange={field.onChange}
+                  error={fieldState.error?.message}
+                />
+              )}
             />
 
-            <Input
-              type="text"
-              placeholder="End Date (ex.: 2025-12-31)"
-              error={errors.endDate?.message}
-              {...register("endDate")}
+            <Controller
+              name="endDate"
+              control={control}
+              render={({ field, fieldState }) => (
+                <DateInput
+                  name={field.name}
+                  placeholder="End Date"
+                  value={field.value}
+                  onChange={field.onChange}
+                  error={fieldState.error?.message}
+                />
+              )}
             />
           </div>
 

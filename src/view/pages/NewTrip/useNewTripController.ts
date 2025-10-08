@@ -1,22 +1,23 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import z from "zod";
 import { tripsService } from "../../../app/services/tripsService";
 import type { CreateTripParams } from "../../../app/services/tripsService/createTrip";
 import toast from "react-hot-toast";
 
-const today = new Date().toISOString().split("T")[0];
+const today = new Date();
+today.setHours(0, 0, 0, 0);
 
 const schema = z
   .object({
     title: z.string(),
     totalBudget: z.number().min(0),
     currency: z.string().length(3),
-    startDate: z.iso.date().refine((date) => date >= today, {
+    startDate: z.date().refine((date) => date >= today, {
       message: "Start date must be today or later",
     }),
-    endDate: z.iso.date().refine((date) => date >= today, {
+    endDate: z.date().refine((date) => date >= today, {
       message: "End date must be today or later",
     }),
   })
@@ -28,11 +29,14 @@ const schema = z
 type FormData = z.infer<typeof schema>;
 
 export function useNewTripController() {
+  const queryClient = useQueryClient();
+
   const {
     register,
     formState: { errors },
     handleSubmit: hookFormHandleSubmit,
     reset,
+    control,
   } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
@@ -45,13 +49,18 @@ export function useNewTripController() {
 
   const handleSubmit = hookFormHandleSubmit(async (data) => {
     try {
-      const trip = await mutateAsync(data);
+      const trip = await mutateAsync({
+        ...data,
+        startDate: data.startDate.toISOString().split("T")[0],
+        endDate: data.endDate.toISOString().split("T")[0],
+      });
       reset();
+      queryClient.invalidateQueries({ queryKey: ["trips", "list"] });
       toast.success(`${trip.title} trip created successfully!`);
     } catch {
       toast.error("Something went wrong.");
     }
   });
 
-  return { register, isPending, handleSubmit, errors };
+  return { register, isPending, handleSubmit, errors, control };
 }
