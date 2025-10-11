@@ -8,6 +8,7 @@ export interface ListTripResponse {
   totalBudget: number;
   startDate: string;
   endDate: string;
+  destinations?: any[];
 }
 
 export const listTrips = async () => {

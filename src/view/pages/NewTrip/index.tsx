@@ -7,10 +7,11 @@ import { useNewTripController } from "./useNewTripController";
 import { useNavigate } from "react-router-dom";
 import { Controller } from "react-hook-form";
 import { DateInput } from "../../components/DateInput";
+import { Select } from "../../components/Select";
 
 export default function NewTrip() {
   const navigate = useNavigate();
-  const { register, isPending, handleSubmit, errors, control } = useNewTripController();
+  const { register, isPending, handleSubmit, errors, control, currencies } = useNewTripController();
 
   return (
     <div>
@@ -56,11 +57,24 @@ export default function NewTrip() {
               {...register("totalBudget", { valueAsNumber: true })}
             />
 
-            <Input
-              type="text"
-              placeholder="Currency (ex.: BRL, USD)"
-              error={errors.currency?.message}
-              {...register("currency")}
+            <Controller
+              name="currency"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Select
+                  name={field.name}
+                  placeholder="Currency"
+                  value={field.value}
+                  onChange={field.onChange}
+                  error={fieldState.error?.message}
+                  options={currencies.map((currency) => {
+                    return {
+                      label: currency.code,
+                      value: currency.code,
+                    };
+                  })}
+                />
+              )}
             />
           </div>
 

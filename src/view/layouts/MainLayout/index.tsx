@@ -8,9 +8,9 @@ export function MainLayout() {
   const { userInitials, isDark, themeToggle } = useMainController();
 
   return (
-    <div className="flex flex-col h-full bg-background">
+    <div className="flex flex-col bg-background">
       <header className="bg-secondary-50">
-        <div className="flex flex-col gap-2 justify-center m-3 lg:my-4 lg:mx-14">
+        <div className="flex flex-col gap-2 justify-center m-3 md:mx-8 lg:my-4 lg:mx-14">
           <div className="flex justify-between items-center">
             <Logo className="p-0 text-xl" />
             <div className="flex items-center gap-4">
@@ -37,7 +37,7 @@ export function MainLayout() {
           /> */}
         </div>
       </header>
-      <div className="flex flex-col flex-1 lg:gap-4 m-3 lg:mx-14 text-secondary-900">
+      <div className="flex flex-col flex-1 m-3 md:mx-8 lg:gap-4  lg:mx-14 text-secondary-900">
         <Outlet />
       </div>
     </div>

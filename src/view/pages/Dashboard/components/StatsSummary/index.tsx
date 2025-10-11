@@ -2,6 +2,7 @@ import { RocketIcon, GlobeIcon, TokensIcon, StarIcon } from "@radix-ui/react-ico
 import { formatCurrency } from "../../../../../app/utils/formatCurrency";
 
 interface StatsSummaryProps {
+  userLocale: string;
   totalTrips: number;
   totalBudget: number;
   totalDestinations: number;
@@ -9,6 +10,7 @@ interface StatsSummaryProps {
 }
 
 export function StatsSummary({
+  userLocale,
   totalTrips,
   totalBudget,
   totalDestinations,
@@ -42,7 +44,7 @@ export function StatsSummary({
         </div>
         <div>
           <h1>Total budget</h1>
-          <p className="font-bold">{formatCurrency("pt-br", "BRL", totalBudget)}</p>
+          <p className="font-bold">{formatCurrency(userLocale, "BRL", totalBudget)}</p>
         </div>
       </div>
 

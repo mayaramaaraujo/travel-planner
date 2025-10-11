@@ -1,18 +1,24 @@
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
 import { tripsService } from "../../../app/services/tripsService";
+import { differenceInDays, startOfDay } from "date-fns";
+import { useDashboard } from "../../../app/hooks/useDashboard";
 
 export function useDashboardController() {
-  const navigate = useNavigate();
-
-  function navigateToNewTrip() {
-    navigate("/new-trip");
-  }
-
-  const { isError, isFetching, isSuccess, data } = useQuery({
+  const {
+    isError,
+    isFetching,
+    isSuccess,
+    data: trips,
+  } = useQuery({
     queryKey: ["trips", "list"],
     queryFn: () => tripsService.listTrips(),
   });
 
-  return { navigateToNewTrip, isError, isFetching, data, isSuccess, trips: data };
+  const today = startOfDay(new Date());
+  const nextTrip = trips?.[0];
+  const daysUntilNextTrip = nextTrip ? differenceInDays(nextTrip.startDate, today) : 0;
+
+  const { userLocale } = useDashboard();
+
+  return { isError, isFetching, isSuccess, trips: trips ?? [], daysUntilNextTrip, userLocale };
 }

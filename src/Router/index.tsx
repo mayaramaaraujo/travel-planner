@@ -21,6 +21,7 @@ export function Router() {
         <Route element={<AuthGuard isPrivate />}>
           <Route element={<MainLayout />}>
             <Route path="/" element={<Dashboard />} />
+            <Route path="/trips" element={<p>All trips</p>} />
             <Route path="/new-trip" element={<NewTrip />} />
           </Route>
         </Route>

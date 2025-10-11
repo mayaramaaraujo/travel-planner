@@ -3,9 +3,12 @@ import { Button } from "../../components/Button";
 import { StatsSummary } from "./components/StatsSummary";
 import { DashboardProvider } from "../../../app/contexts/DashboardContext";
 import { useDashboardController } from "./useDashboardController";
+import { useNavigate } from "react-router-dom";
+import { TripCard } from "./components/TripCard";
 
 export function Dashboard() {
-  const { navigateToNewTrip, trips } = useDashboardController();
+  const navigate = useNavigate();
+  const { trips, daysUntilNextTrip, userLocale } = useDashboardController();
 
   return (
     <DashboardProvider>
@@ -19,7 +22,7 @@ export function Dashboard() {
           <div>
             <Button
               className="h-10 bg-accent hover:bg-accent-600 active:bg-accent-700"
-              onClick={navigateToNewTrip}
+              onClick={() => navigate("/new-trip")}
             >
               <PlusIcon />
               <span className="pl-2">New trip</span>
@@ -28,11 +31,48 @@ export function Dashboard() {
         </div>
 
         <StatsSummary
-          totalTrips={trips ? trips.length : 0}
+          userLocale={userLocale}
+          totalTrips={trips.length}
           totalBudget={0}
           totalDestinations={0}
           totalExperiences={0}
         />
+
+        <div className="flex flex-col gap-4 md:gap-6 lg:gap-8">
+          <div className="flex justify-between gap-2">
+            <div>
+              <h2 className="text-xl font-bold mb-2">Upcoming trips</h2>
+              <p>
+                Your next trip starts in {daysUntilNextTrip} day{daysUntilNextTrip !== 1 ? "s" : ""}
+              </p>
+            </div>
+
+            <div>
+              <Button
+                className="text-secondary-900 bg-transparent hover:bg-secondary-300 transition-all"
+                onClick={() => navigate("/trips")}
+              >
+                View all
+              </Button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+            {trips.map(({ id, title, currency, totalBudget, startDate, endDate, destinations }) => {
+              return (
+                <TripCard
+                  key={id}
+                  title={title}
+                  currency={currency}
+                  totalBudget={totalBudget}
+                  startDate={startDate}
+                  endDate={endDate}
+                  totalDestinations={destinations ? destinations.length : 0}
+                />
+              );
+            })}
+          </div>
+        </div>
       </main>
     </DashboardProvider>
   );

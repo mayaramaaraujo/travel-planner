@@ -1,10 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import z from "zod";
 import { tripsService } from "../../../app/services/tripsService";
 import type { CreateTripParams } from "../../../app/services/tripsService/createTrip";
 import toast from "react-hot-toast";
+import { currencyService } from "../../../app/services/currencyService";
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
@@ -62,5 +63,11 @@ export function useNewTripController() {
     }
   });
 
-  return { register, isPending, handleSubmit, errors, control };
+  const { data: currencies } = useQuery({
+    queryKey: ["currency", "list"],
+    queryFn: () => currencyService.getCurrencySymbols(),
+    staleTime: Infinity,
+  });
+
+  return { register, isPending, handleSubmit, errors, control, currencies: currencies ?? [] };
 }
