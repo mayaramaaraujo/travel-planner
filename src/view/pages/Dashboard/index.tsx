@@ -1,11 +1,11 @@
 import { PlusIcon } from "@radix-ui/react-icons";
+import { useNavigate } from "react-router-dom";
+import { DashboardProvider } from "../../../app/contexts/DashboardContext";
 import { Button } from "../../components/Button";
 import { StatsSummary } from "./components/StatsSummary";
-import { DashboardProvider } from "../../../app/contexts/DashboardContext";
-import { useDashboardController } from "./useDashboardController";
-import { useNavigate } from "react-router-dom";
 import { TripCard } from "./components/TripCard";
 import UpcomingTripCard from "./components/UpcomingTripCard";
+import { useDashboardController } from "./useDashboardController";
 
 export function Dashboard() {
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ export function Dashboard() {
 
   return (
     <DashboardProvider>
-      <main className="text-secondary-900 flex flex-col gap-6 flex-1">
+      <main className="flex flex-col gap-6 flex-1 m-3 md:mx-8 lg:mx-14 ">
         <div className="flex flex-col items-center gap-2 lg:flex-row ">
           <div className="flex-1 flex flex-col gap-1 lg:gap-2">
             <h1 className="font-bold text-2xl lg:text-4xl">Welcome back, Traveler!</h1>

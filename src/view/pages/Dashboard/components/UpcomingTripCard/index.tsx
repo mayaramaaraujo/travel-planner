@@ -9,7 +9,7 @@ import {
 import { differenceInDays } from "date-fns";
 import { useNavigate } from "react-router-dom";
 import { useDashboard } from "../../../../../app/hooks/useDashboard";
-import type { TripResponse } from "../../../../../app/services/tripsService/listTrips";
+import type { TripResponse } from "../../../../../app/services/tripsService/types";
 import { formatCurrency } from "../../../../../app/utils/formatCurrency";
 import { Button } from "../../../../components/Button";
 
@@ -31,7 +31,7 @@ export default function UpcomingTripCard({ upcomingTrip, daysUntilNextTrip }: Up
   const duration = differenceInDays(upcomingTrip.endDate, upcomingTrip.startDate);
 
   return (
-    <div className="bg-primary-50 rounded-2xl p-3 md:p-6 border border-gray-200 shadow-xs text-foreground">
+    <div className="bg-primary-50 rounded-2xl p-3 md:p-6 border border-muted shadow-xs text-foreground">
       <header className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <div className="bg-primary-200 text-primary p-2 rounded-md">

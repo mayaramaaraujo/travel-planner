@@ -1,21 +1,21 @@
 import { ArrowLeftIcon } from "@radix-ui/react-icons";
+import { Controller } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/Button";
+import { DateInput } from "../../components/DateInput";
 import { MapPinIcon } from "../../components/icons/MapPinIcon";
 import PlaneIcon from "../../components/icons/PlaneIcon";
 import { Input } from "../../components/Input";
-import { useNewTripController } from "./useNewTripController";
-import { useNavigate } from "react-router-dom";
-import { Controller } from "react-hook-form";
-import { DateInput } from "../../components/DateInput";
 import { Select } from "../../components/Select";
+import { useNewTripController } from "./useNewTripController";
 
 export default function NewTrip() {
   const navigate = useNavigate();
   const { register, isPending, handleSubmit, errors, control, currencies } = useNewTripController();
 
   return (
-    <div>
-      <header className="flex gap-4 my-6">
+    <div className="flex flex-col gap-4 m-3 md:mx-8 lg:mx-14">
+      <header className="flex gap-4">
         <div
           onClick={() => navigate(-1)}
           className="p-2 rounded-md cursor-pointer transition-all hover:bg-secondary"
