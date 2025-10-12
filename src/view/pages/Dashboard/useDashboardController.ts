@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tripsService } from "../../../app/services/tripsService";
 import { differenceInDays, startOfDay } from "date-fns";
 import { useDashboard } from "../../../app/hooks/useDashboard";
+import { dashboardService } from "../../../app/services/dashboardService";
 
 export function useDashboardController() {
   const {
@@ -14,11 +15,25 @@ export function useDashboardController() {
     queryFn: () => tripsService.listTrips(),
   });
 
+  const { data: dashboardSummary, isFetching: isFetchingDashboardSummary } = useQuery({
+    queryKey: ["dashboard", "summary"],
+    queryFn: () => dashboardService.getSummary(),
+  });
+
   const today = startOfDay(new Date());
   const nextTrip = trips?.[0];
   const daysUntilNextTrip = nextTrip ? differenceInDays(nextTrip.startDate, today) : 0;
 
   const { userLocale } = useDashboard();
 
-  return { isError, isFetching, isSuccess, trips: trips ?? [], daysUntilNextTrip, userLocale };
+  return {
+    isError,
+    isFetching,
+    isSuccess,
+    trips: trips ?? [],
+    daysUntilNextTrip,
+    userLocale,
+    dashboardSummary,
+    isFetchingDashboardSummary,
+  };
 }
