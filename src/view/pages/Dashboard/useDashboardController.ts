@@ -31,6 +31,7 @@ export function useDashboardController() {
     isFetching,
     isSuccess,
     trips: trips ?? [],
+    nextTrip,
     daysUntilNextTrip,
     userLocale,
     dashboardSummary,

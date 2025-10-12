@@ -1,6 +1,6 @@
 import { httpClient } from "../httpClient";
 
-export interface ListTripResponse {
+export interface TripResponse {
   id: string;
   userId: string;
   title: string;
@@ -12,6 +12,6 @@ export interface ListTripResponse {
 }
 
 export const listTrips = async () => {
-  const { data } = await httpClient.get<ListTripResponse[]>("/trips");
+  const { data } = await httpClient.get<TripResponse[]>("/trips");
   return data;
 };

@@ -9,7 +9,7 @@ import UpcomingTripCard from "./components/UpcomingTripCard";
 
 export function Dashboard() {
   const navigate = useNavigate();
-  const { trips, daysUntilNextTrip, userLocale, dashboardSummary, isFetchingDashboardSummary } =
+  const { trips, nextTrip, daysUntilNextTrip, dashboardSummary, isFetchingDashboardSummary } =
     useDashboardController();
 
   return (
@@ -33,7 +33,6 @@ export function Dashboard() {
         </div>
 
         <StatsSummary
-          userLocale={userLocale}
           totalTrips={dashboardSummary?.totalTrips || 0}
           totalSpent={dashboardSummary?.totalSpent || 0}
           totalDestinations={dashboardSummary?.totalDestinations || 0}
@@ -41,7 +40,7 @@ export function Dashboard() {
           isLoading={isFetchingDashboardSummary}
         />
 
-        <div className="flex flex-col gap-4 md:gap-6 lg:gap-8">
+        <div className="flex flex-col gap-4 md:gap-6 lg:gap-6">
           <div className="flex justify-between gap-2">
             <div>
               <h2 className="text-xl font-bold mb-2">Upcoming trips</h2>
@@ -63,9 +62,9 @@ export function Dashboard() {
             </div>
           </div>
 
-          <div>
-            <UpcomingTripCard />
-          </div>
+          {nextTrip && (
+            <UpcomingTripCard upcomingTrip={nextTrip} daysUntilNextTrip={daysUntilNextTrip} />
+          )}
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
             {trips.map(({ id, title, currency, totalBudget, startDate, endDate, destinations }) => {

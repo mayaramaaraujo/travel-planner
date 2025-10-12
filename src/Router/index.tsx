@@ -1,11 +1,12 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { AuthGuard } from "./AuthGuard";
-import { SignIn } from "../view/pages/SignIn";
-import { SignUp } from "../view/pages/SignUp";
-import { Dashboard } from "../view/pages/Dashboard";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthLayout } from "../view/layouts/AuthLayout";
 import { MainLayout } from "../view/layouts/MainLayout";
+import { Dashboard } from "../view/pages/Dashboard";
 import NewTrip from "../view/pages/NewTrip";
+import { SignIn } from "../view/pages/SignIn";
+import { SignUp } from "../view/pages/SignUp";
+import TripDetails from "../view/pages/TripDetails";
+import { AuthGuard } from "./AuthGuard";
 
 export function Router() {
   return (
@@ -22,6 +23,7 @@ export function Router() {
           <Route element={<MainLayout />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/trips" element={<p>All trips</p>} />
+            <Route path="/trips/:id" element={<TripDetails />} />
             <Route path="/new-trip" element={<NewTrip />} />
           </Route>
         </Route>

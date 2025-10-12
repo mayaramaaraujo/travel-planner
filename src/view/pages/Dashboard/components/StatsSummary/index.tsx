@@ -1,9 +1,9 @@
-import { RocketIcon, GlobeIcon, TokensIcon, StarIcon } from "@radix-ui/react-icons";
-import { formatCurrency } from "../../../../../app/utils/formatCurrency";
+import { GlobeIcon, RocketIcon, StarIcon, TokensIcon } from "@radix-ui/react-icons";
+import { useDashboard } from "../../../../../app/hooks/useDashboard";
 import { cn } from "../../../../../app/utils/cn";
+import { formatCurrency } from "../../../../../app/utils/formatCurrency";
 
 interface StatsSummaryProps {
-  userLocale: string;
   totalTrips: number;
   totalSpent: number;
   totalDestinations: number;
@@ -12,13 +12,14 @@ interface StatsSummaryProps {
 }
 
 export function StatsSummary({
-  userLocale,
   totalTrips,
   totalSpent,
   totalDestinations,
   totalActivities,
   isLoading = false,
 }: StatsSummaryProps) {
+  const { userLocale } = useDashboard();
+
   return (
     <div className="grid grid-cols-2 gap-2 text-sm lg:text-base lg:grid-cols-4">
       <div
