@@ -6,6 +6,7 @@ export interface CreateTripParams {
   currency: string;
   startDate: string;
   endDate: string;
+  description?: string;
 }
 
 export interface CreateTripResponse {
@@ -16,6 +17,7 @@ export interface CreateTripResponse {
   totalBudget: number;
   startDate: string;
   endDate: string;
+  description?: string;
 }
 
 export async function createTrip(params: CreateTripParams) {

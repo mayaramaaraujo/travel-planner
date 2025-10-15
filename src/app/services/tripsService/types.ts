@@ -6,5 +6,6 @@ export interface TripResponse {
   totalBudget: number;
   startDate: string;
   endDate: string;
+  description?: string;
   destinations?: any[];
 }

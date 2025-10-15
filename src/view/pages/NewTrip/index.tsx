@@ -49,7 +49,7 @@ export default function NewTrip() {
             {...register("title")}
           />
 
-          <div className="flex gap-4">
+          <div className="flex flex-col lg:flex-row gap-4 ">
             <Input
               type="number"
               placeholder="Total Budget"
@@ -78,7 +78,7 @@ export default function NewTrip() {
             />
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex flex-col lg:flex-row gap-4">
             <Controller
               name="startDate"
               control={control}
@@ -107,6 +107,13 @@ export default function NewTrip() {
               )}
             />
           </div>
+
+          <Input
+            type="text"
+            placeholder="Description"
+            error={errors.description?.message}
+            {...register("description")}
+          />
 
           <Button className="w-full" type="submit" variant="accent" isPending={isPending}>
             Create trip

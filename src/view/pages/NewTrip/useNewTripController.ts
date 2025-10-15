@@ -1,11 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 import z from "zod";
+import { currencyService } from "../../../app/services/currencyService";
 import { tripsService } from "../../../app/services/tripsService";
 import type { CreateTripParams } from "../../../app/services/tripsService/createTrip";
-import toast from "react-hot-toast";
-import { currencyService } from "../../../app/services/currencyService";
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
@@ -21,6 +21,7 @@ const schema = z
     endDate: z.date().refine((date) => date >= today, {
       message: "End date must be today or later",
     }),
+    description: z.string().optional(),
   })
   .refine((data) => data.endDate > data.startDate, {
     message: "End date must be later than start date",
