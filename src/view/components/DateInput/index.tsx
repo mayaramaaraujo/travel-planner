@@ -1,9 +1,9 @@
-import { forwardRef, useState, useRef, useEffect } from "react";
-import { DayPicker } from "react-day-picker";
-import { format } from "date-fns";
 import { CalendarIcon, CrossCircledIcon } from "@radix-ui/react-icons";
-import { cn } from "../../../app/utils/cn";
+import { format } from "date-fns";
+import { forwardRef, useEffect, useRef, useState } from "react";
+import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
+import { cn } from "../../../app/utils/cn";
 
 interface DateInputProps {
   name: string;
@@ -59,7 +59,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
         </div>
 
         {isOpen && (
-          <div className="absolute z-50 mt-2 bg-background border border-secondary-500 rounded-lg shadow-lg p-3">
+          <div className="fixed mt-2 bg-background border border-secondary-500 rounded-lg shadow-lg p-3 z-50">
             <DayPicker
               mode="single"
               selected={value}

@@ -1,8 +1,8 @@
-import { createContext, useCallback, useState, useEffect } from "react";
-import { localStorageKeys } from "../config/localStorageKeys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { usersService } from "../services/usersService";
+import { createContext, useCallback, useEffect, useState } from "react";
 import { Splash } from "../../view/components/Splash";
+import { localStorageKeys } from "../config/localStorageKeys";
+import { usersService } from "../services/usersService";
 import type { MeResponse } from "../services/usersService/me";
 
 interface AuthContextValue {

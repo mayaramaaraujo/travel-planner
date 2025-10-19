@@ -1,14 +1,19 @@
-import { ArrowLeftIcon, GearIcon, Pencil2Icon, Share2Icon } from "@radix-ui/react-icons";
+import { ArrowLeftIcon, PlusIcon } from "@radix-ui/react-icons";
 import { differenceInDays, format } from "date-fns";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Button } from "../../components/Button";
 import { CalendarIcon } from "../../components/icons/CalendarIcon";
 import { MapPinIcon } from "../../components/icons/MapPinIcon";
 import { Spinner } from "../../components/Spinner";
+import { AddDestinationForm } from "./components/AddDestinationForm";
 import { useTripDetailsController } from "./useTripDetailsController";
 
 export default function TripDetails() {
   const navigate = useNavigate();
   const { trip, isError, isFetching } = useTripDetailsController();
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   if (isFetching) {
     return (
@@ -52,19 +57,14 @@ export default function TripDetails() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-md cursor-pointer transition-all hover:bg-secondary">
-            <Share2Icon className="lg:h-5 w-5" />
-          </div>
-          <div className="p-2 rounded-md cursor-pointer transition-all hover:bg-secondary">
-            <Pencil2Icon className="lg:h-5 w-5" />
-          </div>
-          <div className="p-2 rounded-md cursor-pointer transition-all hover:bg-secondary">
-            <GearIcon className="lg:h-5 w-5" />
-          </div>
+          <Button variant="accent" onClick={() => setIsModalOpen(true)}>
+            <PlusIcon className="mr-2" />
+            <p>Add destination</p>
+          </Button>
         </div>
       </header>
 
-      <main className="flex m-4 md:mx-8 lg:mx-14">
+      <main className="flex flex-col m-4 md:mx-8 lg:mx-14">
         <div className="w-full h-60 rounded-2xl shadow relative">
           <img
             className="w-full h-full object-cover rounded-2xl"
@@ -88,6 +88,8 @@ export default function TripDetails() {
             </div>
           </div>
         </div>
+
+        <AddDestinationForm isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       </main>
     </div>
   );

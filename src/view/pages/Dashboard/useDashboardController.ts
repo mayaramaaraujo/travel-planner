@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { tripsService } from "../../../app/services/tripsService";
 import { differenceInDays, startOfDay } from "date-fns";
 import { useDashboard } from "../../../app/hooks/useDashboard";
 import { dashboardService } from "../../../app/services/dashboardService";
+import { tripsService } from "../../../app/services/tripsService";
 
 export function useDashboardController() {
   const {
@@ -21,7 +21,7 @@ export function useDashboardController() {
   });
 
   const today = startOfDay(new Date());
-  const nextTrip = trips?.[0];
+  const nextTrip = trips?.find((trip) => new Date(trip.startDate) > today);
   const daysUntilNextTrip = nextTrip ? differenceInDays(nextTrip.startDate, today) : 0;
 
   const { userLocale } = useDashboard();

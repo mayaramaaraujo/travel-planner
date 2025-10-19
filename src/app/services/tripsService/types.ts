@@ -1,3 +1,4 @@
+import type { DestinationResponse } from "../destinationsService/types";
 export interface TripResponse {
   id: string;
   userId: string;
@@ -7,5 +8,5 @@ export interface TripResponse {
   startDate: string;
   endDate: string;
   description?: string;
-  destinations?: any[];
+  destinations?: DestinationResponse[];
 }

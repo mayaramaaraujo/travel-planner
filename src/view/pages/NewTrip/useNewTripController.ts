@@ -1,7 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { endOfDay, startOfDay } from "date-fns";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import z from "zod";
 import { currencyService } from "../../../app/services/currencyService";
 import { tripsService } from "../../../app/services/tripsService";
@@ -32,6 +34,7 @@ type FormData = z.infer<typeof schema>;
 
 export function useNewTripController() {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   const {
     register,
@@ -53,12 +56,13 @@ export function useNewTripController() {
     try {
       const trip = await mutateAsync({
         ...data,
-        startDate: data.startDate.toISOString().split("T")[0],
-        endDate: data.endDate.toISOString().split("T")[0],
+        startDate: startOfDay(data.startDate).toISOString(),
+        endDate: endOfDay(data.endDate).toISOString(),
       });
       reset();
       queryClient.invalidateQueries({ queryKey: ["trips", "list"] });
       toast.success(`${trip.title} trip created successfully!`);
+      navigate(`/trips/${trip.id}`);
     } catch {
       toast.error("Something went wrong.");
     }
