@@ -3,11 +3,12 @@ import { cn } from "../../../app/utils/cn";
 
 interface LogoProps {
   className?: string;
+  onClick(): void;
 }
 
-export function Logo({ className, ...props }: LogoProps) {
+export function Logo({ className, onClick, ...props }: LogoProps) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 hover:cursor-pointer" onClick={onClick}>
       <RocketIcon className="h-8 w-8 text-primary" />
       <h1
         className={cn(
