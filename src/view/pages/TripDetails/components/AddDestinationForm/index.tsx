@@ -1,25 +1,27 @@
 import { useEffect } from "react";
 import { Controller } from "react-hook-form";
-import { Button } from "../../../components/Button";
-import { DateInput } from "../../../components/DateInput";
-import { Input } from "../../../components/Input";
-import { Modal } from "../../../components/Modal";
-import { TextArea } from "../../../components/TextArea";
-import { useAddDestinationController } from "./useCreateDestinationController";
+import { Button } from "../../../../components/Button";
+import { DateInput } from "../../../../components/DateInput";
+import { Input } from "../../../../components/Input";
+import { Modal } from "../../../../components/Modal";
+import { TextArea } from "../../../../components/TextArea";
+import { useAddDestinationController } from "./useAddDestinationController";
 
 interface AddDestinationFormProps {
   isOpen: boolean;
   onClose(): void;
+  tripId: string;
 }
 
-export function AddDestinationForm({ isOpen, onClose }: AddDestinationFormProps) {
-  const { register, errors, control, handleSubmit, isSuccess } = useAddDestinationController();
+export function AddDestinationForm({ isOpen, onClose, tripId }: AddDestinationFormProps) {
+  const { control, errors, handleSubmit, isSuccess, register } =
+    useAddDestinationController(tripId);
 
   useEffect(() => {
     if (isSuccess) {
       onClose();
     }
-  }, [isSuccess]);
+  }, [isSuccess, onClose]);
 
   return (
     <Modal

@@ -16,5 +16,11 @@ export function useTripDetailsController() {
     enabled: !!id,
   });
 
-  return { trip, isFetching, isError, isSuccess };
+  return {
+    trip,
+    tripId: id ? id : "",
+    isFetching,
+    isError,
+    isSuccess,
+  };
 }

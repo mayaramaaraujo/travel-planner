@@ -1,4 +1,5 @@
 export interface DestinationResponse {
+  id: string;
   city: string;
   country: string;
   startDate: string;

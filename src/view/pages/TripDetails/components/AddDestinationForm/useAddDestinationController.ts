@@ -1,14 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { endOfDay, startOfDay } from "date-fns";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import { useParams } from "react-router-dom";
 import z from "zod";
-import { destinationsService } from "../../../../app/services/destinationsService";
-import type { CreateDestinationParams } from "../../../../app/services/destinationsService/createDestination";
+import { destinationsService } from "../../../../../app/services/destinationsService";
+import type { CreateDestinationParams } from "../../../../../app/services/destinationsService/createDestination";
 
-const schema = z.object({
+const destinationSchema = z.object({
   city: z.string().min(1),
   country: z.string().min(1),
   startDate: z.date(),
@@ -16,11 +15,20 @@ const schema = z.object({
   notes: z.string().optional(),
 });
 
-type FormData = z.infer<typeof schema>;
+type DestinationFormData = z.infer<typeof destinationSchema>;
 
-export function useAddDestinationController() {
-  const { id: tripId } = useParams<{ id: string }>();
+export function useAddDestinationController(tripId: string) {
   const queryClient = useQueryClient();
+
+  const params = {
+    tripId: tripId!,
+  };
+
+  const { data, isFetching, isError, isSuccess } = useQuery({
+    queryKey: ["destinations", "list", tripId],
+    queryFn: () => destinationsService.listDestinations(params),
+    enabled: !!tripId,
+  });
 
   const {
     register,
@@ -28,11 +36,11 @@ export function useAddDestinationController() {
     handleSubmit: hookFormHandleSubmit,
     reset,
     control,
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
+  } = useForm<DestinationFormData>({
+    resolver: zodResolver(destinationSchema),
   });
 
-  const { isPending, mutateAsync, isSuccess } = useMutation({
+  const { mutateAsync, isSuccess: isCreateSuccess } = useMutation({
     mutationFn: async (data: CreateDestinationParams) => {
       return destinationsService.createDestination(data);
     },
@@ -53,6 +61,7 @@ export function useAddDestinationController() {
 
       reset();
       queryClient.invalidateQueries({ queryKey: ["trips", tripId] });
+      queryClient.invalidateQueries({ queryKey: ["destinations", "all", tripId] });
       toast.success(
         `${destination.city}, ${destination.country} destination created successfully!`,
       );
@@ -61,5 +70,15 @@ export function useAddDestinationController() {
     }
   });
 
-  return { register, handleSubmit, isPending, errors, control, isSuccess };
+  return {
+    data,
+    isFetching,
+    isError,
+    isSuccess,
+    control,
+    errors,
+    isCreateSuccess,
+    handleSubmit,
+    register,
+  };
 }
