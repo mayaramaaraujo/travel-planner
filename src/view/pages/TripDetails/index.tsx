@@ -1,5 +1,4 @@
 import { ArrowLeftIcon, PlusIcon } from "@radix-ui/react-icons";
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { formatDateRange } from "../../../app/utils/dates";
 import { Button } from "../../components/Button";
@@ -10,9 +9,7 @@ import { useTripDetailsController } from "./useTripDetailsController";
 
 export default function TripDetails() {
   const navigate = useNavigate();
-  const { trip, isError, isFetching } = useTripDetailsController();
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { trip, isError, isFetching, openDestinationModal } = useTripDetailsController();
 
   if (isFetching) {
     return (
@@ -51,7 +48,7 @@ export default function TripDetails() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="accent" onClick={() => setIsModalOpen(true)}>
+          <Button variant="accent" onClick={openDestinationModal}>
             <PlusIcon className="mr-2" />
             <p>Add destination</p>
           </Button>
@@ -59,11 +56,7 @@ export default function TripDetails() {
       </header>
 
       <main className="flex flex-col m-4 md:mx-8 lg:mx-14">
-        <AddDestinationForm
-          tripId={trip.id}
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-        />
+        <AddDestinationForm />
         <ListDestinations destinations={trip.destinations} />
       </main>
     </div>

@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import TripDetailsProvider from "../app/contexts/TripDetailsContext";
 import { AuthLayout } from "../view/layouts/AuthLayout";
 import { MainLayout } from "../view/layouts/MainLayout";
 import { Dashboard } from "../view/pages/Dashboard";
@@ -23,7 +24,14 @@ export function Router() {
           <Route element={<MainLayout />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/trips" element={<p>All trips</p>} />
-            <Route path="/trips/:id" element={<TripDetails />} />
+            <Route
+              path="/trips/:id"
+              element={
+                <TripDetailsProvider>
+                  <TripDetails />
+                </TripDetailsProvider>
+              }
+            />
             <Route path="/new-trip" element={<NewTrip />} />
           </Route>
         </Route>

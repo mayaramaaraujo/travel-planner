@@ -1,9 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { endOfDay, startOfDay } from "date-fns";
+import { useState } from "react";
+import type { Matcher } from "react-day-picker";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import z from "zod";
+import { useTripDetails } from "../../../../../app/hooks/useTripDetails";
 import { destinationsService } from "../../../../../app/services/destinationsService";
 import type { CreateDestinationParams } from "../../../../../app/services/destinationsService/createDestination";
 
@@ -17,15 +20,23 @@ const destinationSchema = z.object({
 
 type DestinationFormData = z.infer<typeof destinationSchema>;
 
-export function useAddDestinationController(tripId: string) {
+export function useAddDestinationController() {
   const queryClient = useQueryClient();
 
+  const { trip, isDestinationModalOpen, openDestinationModal, closeDestinationModal } =
+    useTripDetails();
+
+  const tripId = trip?.id!;
   const params = {
-    tripId: tripId!,
+    tripId,
   };
 
-  const { data, isFetching, isError, isSuccess } = useQuery({
-    queryKey: ["destinations", "list", tripId],
+  const [disabledDates] = useState<Matcher[]>([
+    { before: new Date(trip?.startDate!), after: new Date(trip?.endDate!) },
+  ]);
+
+  const { data, isFetching, isError } = useQuery({
+    queryKey: ["destinations", "list", trip?.id!],
     queryFn: () => destinationsService.listDestinations(params),
     enabled: !!tripId,
   });
@@ -60,11 +71,11 @@ export function useAddDestinationController(tripId: string) {
       });
 
       reset();
-      queryClient.invalidateQueries({ queryKey: ["trips", tripId] });
-      queryClient.invalidateQueries({ queryKey: ["destinations", "all", tripId] });
+      queryClient.invalidateQueries({ queryKey: ["trip", tripId] });
       toast.success(
         `${destination.city}, ${destination.country} destination created successfully!`,
       );
+      closeDestinationModal();
     } catch {
       toast.error("Something went wrong.");
     }
@@ -74,11 +85,14 @@ export function useAddDestinationController(tripId: string) {
     data,
     isFetching,
     isError,
-    isSuccess,
     control,
     errors,
     isCreateSuccess,
+    isDestinationModalOpen,
+    disabledDates,
     handleSubmit,
     register,
+    openDestinationModal,
+    closeDestinationModal,
   };
 }

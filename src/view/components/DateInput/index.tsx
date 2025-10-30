@@ -1,7 +1,7 @@
 import { CalendarIcon, CrossCircledIcon } from "@radix-ui/react-icons";
 import { format } from "date-fns";
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { DayPicker } from "react-day-picker";
+import { DayPicker, type Matcher } from "react-day-picker";
 import "react-day-picker/dist/style.css";
 import { cn } from "../../../app/utils/cn";
 
@@ -12,10 +12,11 @@ interface DateInputProps {
   value?: Date;
   onChange?: (date: Date | undefined) => void;
   className?: string;
+  disabledDates?: Matcher | Matcher[];
 }
 
 export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
-  ({ name, placeholder, error, value, onChange, className }, ref) => {
+  ({ name, placeholder, error, value, onChange, className, disabledDates }, ref) => {
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -67,6 +68,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
                 onChange?.(date);
                 setIsOpen(false);
               }}
+              disabled={disabledDates}
               classNames={{
                 root: "text-secondary-900",
                 months: "flex flex-col items-center",

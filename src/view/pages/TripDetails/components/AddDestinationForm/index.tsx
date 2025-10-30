@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Controller } from "react-hook-form";
 import { Button } from "../../../../components/Button";
 import { DateInput } from "../../../../components/DateInput";
@@ -7,28 +6,24 @@ import { Modal } from "../../../../components/Modal";
 import { TextArea } from "../../../../components/TextArea";
 import { useAddDestinationController } from "./useAddDestinationController";
 
-interface AddDestinationFormProps {
-  isOpen: boolean;
-  onClose(): void;
-  tripId: string;
-}
-
-export function AddDestinationForm({ isOpen, onClose, tripId }: AddDestinationFormProps) {
-  const { control, errors, handleSubmit, isSuccess, register } =
-    useAddDestinationController(tripId);
-
-  useEffect(() => {
-    if (isSuccess) {
-      onClose();
-    }
-  }, [isSuccess, onClose]);
+export function AddDestinationForm() {
+  const {
+    control,
+    errors,
+    handleSubmit,
+    register,
+    isDestinationModalOpen,
+    openDestinationModal,
+    closeDestinationModal,
+    disabledDates,
+  } = useAddDestinationController();
 
   return (
     <Modal
       title="Add New Destination"
       buttonLabel={"Add Destination"}
-      open={isOpen}
-      onClose={onClose}
+      open={isDestinationModalOpen}
+      onClose={closeDestinationModal}
     >
       <div className="w-full">
         <div className="mb-4">
@@ -50,6 +45,7 @@ export function AddDestinationForm({ isOpen, onClose, tripId }: AddDestinationFo
                   value={field.value}
                   onChange={field.onChange}
                   error={fieldState.error?.message}
+                  disabledDates={disabledDates}
                 />
               )}
             />
@@ -64,6 +60,7 @@ export function AddDestinationForm({ isOpen, onClose, tripId }: AddDestinationFo
                   value={field.value}
                   onChange={field.onChange}
                   error={fieldState.error?.message}
+                  disabledDates={disabledDates}
                 />
               )}
             />
@@ -72,7 +69,7 @@ export function AddDestinationForm({ isOpen, onClose, tripId }: AddDestinationFo
           <TextArea {...register("notes")} placeholder="Notes" error={errors.notes?.message} />
 
           <div className="flex gap-4">
-            <Button variant="ghost" type="button" onClick={onClose}>
+            <Button variant="ghost" type="button" onClick={openDestinationModal}>
               Cancel
             </Button>
             <Button variant="accent" type="submit">
