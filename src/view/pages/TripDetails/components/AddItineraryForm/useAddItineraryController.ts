@@ -85,8 +85,6 @@ export function useAddItineraryController() {
     } catch {
       toast.error("Failed to create itinerary");
     }
-
-    console.log(data, start, end);
   });
 
   return {
