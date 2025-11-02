@@ -1,26 +1,25 @@
-import { format } from "date-fns";
-import { formatCurrency } from "../../../../../app/utils/formatCurrency";
 import { CalendarIcon, GlobeIcon, TokensIcon } from "@radix-ui/react-icons";
+import { format } from "date-fns";
+import { useNavigate } from "react-router-dom";
 import { useDashboard } from "../../../../../app/hooks/useDashboard";
+import { formatCurrency } from "../../../../../app/utils/formatCurrency";
 import { Badge } from "../../../../components/Badge";
 
 interface TripCardProps {
-  title: string;
-  currency: string;
-  totalBudget: number;
-  startDate: string;
-  endDate: string;
-  totalDestinations: number;
+  trip: {
+    id: string;
+    title: string;
+    currency: string;
+    totalBudget: number;
+    startDate: string;
+    endDate: string;
+    totalDestinations: number;
+  };
 }
 
-export function TripCard({
-  title,
-  currency,
-  totalBudget,
-  startDate,
-  endDate,
-  totalDestinations,
-}: TripCardProps) {
+export function TripCard({ trip }: TripCardProps) {
+  const navigate = useNavigate();
+  const { id, title, currency, totalBudget, startDate, endDate, totalDestinations } = trip;
   const dateRange = `${format(new Date(startDate), "dd/MM/yyyy")} - ${format(
     new Date(endDate),
     "dd/MM/yyyy",
@@ -29,7 +28,10 @@ export function TripCard({
   const { userLocale } = useDashboard();
 
   return (
-    <div className="relative flex flex-col gap-2 bg-secondary-50 shadow-md rounded-2xl hover:shadow-xl hover:cursor-pointer hover:scale-101 hover:shadow-3xl transition-all duration-500 group">
+    <div
+      onClick={() => navigate(`/trips/${id}`)}
+      className="relative flex flex-col gap-2 bg-secondary-50 shadow-md rounded-2xl hover:shadow-xl hover:cursor-pointer hover:scale-101 hover:shadow-3xl transition-all duration-500 group"
+    >
       <span className="absolute right-2 top-2">
         <Badge>Upcoming</Badge>
       </span>

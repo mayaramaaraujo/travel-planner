@@ -4,7 +4,6 @@ import { createPortal } from "react-dom";
 import { cn } from "../../../app/utils/cn";
 
 interface ModalProps {
-  buttonLabel: string;
   open: boolean;
   onClose(): void;
   children: ReactNode;

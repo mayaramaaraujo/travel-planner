@@ -1,15 +1,11 @@
 import { PlusIcon, TrashIcon } from "@radix-ui/react-icons";
-import type { DestinationResponse } from "../../../../../app/services/destinationsService/types";
 import { formatDateRange, formatDuration } from "../../../../../app/utils/dates";
 import { Button } from "../../../../components/Button";
+import DestinationDetails from "../DestinationDetails";
 import { useListDestinationsController } from "./useListDestinationsController";
 
-interface ListDestinationsProps {
-  destinations: DestinationResponse[];
-}
-
-export function ListDestinations({ destinations }: ListDestinationsProps) {
-  const { openDestinationModal, deleteDestination } = useListDestinationsController();
+export function ListDestinations() {
+  const { destinations, openDestinationModal, deleteDestination } = useListDestinationsController();
 
   return (
     <div className="flex flex-col gap-4 text-foreground">
@@ -47,7 +43,9 @@ export function ListDestinations({ destinations }: ListDestinationsProps) {
                 />
               </header>
 
-              <main></main>
+              <main>
+                <DestinationDetails destination={destination} />
+              </main>
             </div>
           );
         })}

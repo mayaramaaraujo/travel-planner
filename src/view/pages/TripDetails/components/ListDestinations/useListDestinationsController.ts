@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import toast from "react-hot-toast";
 import { useTripDetails } from "../../../../../app/hooks/useTripDetails";
@@ -21,11 +21,24 @@ export function useListDestinationsController() {
     try {
       await mutateAsync(destinationId);
       toast.success("Destination was deleted successfully.");
-      queryClient.invalidateQueries({ queryKey: ["trip", tripId] });
+      queryClient.invalidateQueries({ queryKey: ["destinations", "all", tripId] });
     } catch {
       toast.error("Failed to delete destination");
     }
   };
 
-  return { deleteDestination, openDestinationModal };
+  const { data, isFetching, isError, isSuccess } = useQuery({
+    queryKey: ["destinations", "all", tripId],
+    queryFn: () => destinationsService.listDestinations({ tripId }),
+    enabled: !!tripId,
+  });
+
+  return {
+    destinations: data ?? [],
+    isFetching,
+    isError,
+    isSuccess,
+    deleteDestination,
+    openDestinationModal,
+  };
 }

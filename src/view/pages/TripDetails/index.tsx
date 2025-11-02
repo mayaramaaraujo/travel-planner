@@ -4,6 +4,7 @@ import { formatDateRange } from "../../../app/utils/dates";
 import { Button } from "../../components/Button";
 import { Spinner } from "../../components/Spinner";
 import { AddDestinationForm } from "./components/AddDestinationForm";
+import { AddItineraryForm } from "./components/AddItineraryForm";
 import { ListDestinations } from "./components/ListDestinations";
 import { useTripDetailsController } from "./useTripDetailsController";
 
@@ -57,7 +58,8 @@ export default function TripDetails() {
 
       <main className="flex flex-col m-4 md:mx-8 lg:mx-14">
         <AddDestinationForm />
-        <ListDestinations destinations={trip.destinations} />
+        <AddItineraryForm />
+        <ListDestinations />
       </main>
     </div>
   );

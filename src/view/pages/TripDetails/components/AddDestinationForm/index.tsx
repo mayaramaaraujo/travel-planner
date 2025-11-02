@@ -21,7 +21,6 @@ export function AddDestinationForm() {
   return (
     <Modal
       title="Add New Destination"
-      buttonLabel={"Add Destination"}
       open={isDestinationModalOpen}
       onClose={closeDestinationModal}
     >
