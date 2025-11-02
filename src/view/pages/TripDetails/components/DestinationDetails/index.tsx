@@ -16,7 +16,7 @@ export default function DestinationDetails({ destination }: DestinationDetailsPr
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex gap-2 bg-secondary-100 rounded-2xl p-2">
+      <div className="flex gap-2 bg-secondary-100 rounded-2xl p-2 overflow-x-auto">
         {dates.map(({ date, day }) => (
           <DateLabel
             key={`${date}-${day}`}

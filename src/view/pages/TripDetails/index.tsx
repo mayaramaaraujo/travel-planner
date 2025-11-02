@@ -50,8 +50,8 @@ export default function TripDetails() {
         </div>
         <div className="flex items-center gap-2">
           <Button variant="accent" onClick={openDestinationModal}>
-            <PlusIcon className="mr-2" />
-            <p>Add destination</p>
+            <PlusIcon className="md:mr-2" />
+            <p className="hidden md:block">Add destination</p>
           </Button>
         </div>
       </header>

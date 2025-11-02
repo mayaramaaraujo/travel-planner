@@ -19,7 +19,7 @@ export function Button({
     <button
       {...props}
       className={cn(
-        "disabled:cursor-not-allowed disabled:bg-secondary-100 disabled:text-secondary-400 transition-all px-6 h-12 rounded-2xl font-medium flex items-center justify-center cursor-pointer w-full",
+        "disabled:cursor-not-allowed disabled:bg-secondary-100 disabled:text-secondary-400 transition-all px-6 h-10 rounded-2xl font-medium flex items-center justify-center cursor-pointer w-full whitespace-nowrap",
         variant === "primary" && "bg-primary text-white hover:bg-primary-700 active:bg-primary-900",
         variant === "accent" && "bg-accent text-white hover:bg-accent-700 active:bg-accent-900",
         variant === "ghost" &&

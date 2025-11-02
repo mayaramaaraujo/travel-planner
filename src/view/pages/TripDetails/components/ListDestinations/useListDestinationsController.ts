@@ -5,7 +5,8 @@ import { useTripDetails } from "../../../../../app/hooks/useTripDetails";
 import { destinationsService } from "../../../../../app/services/destinationsService";
 
 export function useListDestinationsController() {
-  const { trip, openDestinationModal, closeDestinationModal } = useTripDetails();
+  const { trip, openDestinationModal, closeDestinationModal, openItineraryModal } =
+    useTripDetails();
   const queryClient = useQueryClient();
 
   const tripId = trip?.id!;
@@ -40,5 +41,6 @@ export function useListDestinationsController() {
     isSuccess,
     deleteDestination,
     openDestinationModal,
+    openItineraryModal,
   };
 }
