@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import z from "zod";
@@ -44,12 +44,14 @@ export function useAddItineraryController() {
     currentDestinationId,
   } = useTripDetails();
   const { user } = useAuth();
+  const queryClient = useQueryClient();
 
   const {
     register,
     formState: { errors },
     control,
     handleSubmit: handleHookSubmit,
+    reset,
   } = useForm<ItineraryFormData>({
     resolver: zodResolver(itinerarySchema),
   });
@@ -76,11 +78,13 @@ export function useAddItineraryController() {
       await mutateAsync({
         ...data,
         destinationId: currentDestinationId!,
-        startTime: start,
-        endTime: end,
+        startTime: start.toISOString(),
+        endTime: end.toISOString(),
       });
 
       toast.success("Itinerary created successfully!");
+      queryClient.invalidateQueries({ queryKey: ["itineraries"] });
+      reset();
       closeItineraryModal();
     } catch {
       toast.error("Failed to create itinerary");

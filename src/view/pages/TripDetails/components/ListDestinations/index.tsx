@@ -38,10 +38,6 @@ export function ListDestinations() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {/* <Button variant="ghost" className="p-2 md:p-4">
-                    <PlusIcon className="md:mr-2 h-6 w-6" />
-                    <span className="hidden md:block">Add Item</span>
-                  </Button> */}
                   <div className="cursor-pointer hover:bg-secondary-100 p-2 rounded-2xl transition-all duration-300">
                     <TrashIcon
                       className="h-6 w-6 text-secondary-900"

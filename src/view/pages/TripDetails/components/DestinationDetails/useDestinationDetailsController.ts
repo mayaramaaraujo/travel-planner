@@ -1,7 +1,10 @@
-import { addDays, differenceInDays, isSameDay } from "date-fns";
+import { useQuery } from "@tanstack/react-query";
+import { eachDayOfInterval, format } from "date-fns";
 import { useState } from "react";
 import { useTripDetails } from "../../../../../app/hooks/useTripDetails";
 import type { DestinationResponse } from "../../../../../app/services/destinationsService/types";
+import { itinerariesService } from "../../../../../app/services/itinerariesService";
+import type { ItineraryResponse } from "../../../../../app/services/itinerariesService/types";
 
 export function useDestinationDetailsController(destination: DestinationResponse) {
   const { openItineraryModal } = useTripDetails();
@@ -10,25 +13,42 @@ export function useDestinationDetailsController(destination: DestinationResponse
 
   const startDateObj = new Date(startDate);
   const endDateObj = new Date(endDate);
-  const duration = isSameDay(startDateObj, endDateObj)
-    ? 1
-    : differenceInDays(endDateObj, startDateObj) + 1;
 
-  const dates = Array.from({ length: duration }, (_, index) => ({
-    date: addDays(startDateObj, index),
-    day: index + 1,
-  }));
+  const days = eachDayOfInterval({
+    start: startDateObj,
+    end: endDateObj,
+  });
 
-  const [selectedDayNumber, setSelectedDayNumber] = useState<number>(1);
+  const [selectedDate, setSelectedDate] = useState<Date>(startDateObj);
 
-  const handleDateSelect = (day: number) => {
-    setSelectedDayNumber(day);
+  const { data: itineraries, refetch } = useQuery({
+    queryKey: ["itineraries", "all", destination.id],
+    queryFn: () => itinerariesService.listItineraries({ destinationId: destination.id }),
+    enabled: !!destination.id,
+  });
+
+  const itinerariesByDate = itineraries
+    ? itineraries.reduce((acc, it) => {
+        const dateKey = format(new Date(it.startTime), "yyyy-MM-dd");
+        if (!acc[dateKey]) {
+          acc[dateKey] = [];
+        }
+        acc[dateKey].push(it);
+        return acc;
+      }, {} as Record<string, ItineraryResponse[]>)
+    : {};
+
+  const handleDateSelect = (date: Date) => {
+    setSelectedDate(date);
+    refetch();
   };
 
   return {
     openItineraryModal,
-    selectedDayNumber,
+    selectedDate,
     handleDateSelect,
-    dates,
+    days,
+    itineraries: itineraries ?? [],
+    itinerariesByDate,
   };
 }
