@@ -1,13 +1,11 @@
 import { httpClient } from "../httpClient";
-import type { ItineraryResponse } from "./types";
+import type { Itinerary } from "./types";
 
 interface ListItinerariesParams {
   destinationId: string;
 }
 
-export const listItineraries = async (
-  params: ListItinerariesParams,
-): Promise<ItineraryResponse[]> => {
-  const { data } = await httpClient.get<ItineraryResponse[]>("/itineraries", { params });
+export const listItineraries = async (params: ListItinerariesParams): Promise<Itinerary[]> => {
+  const { data } = await httpClient.get<Itinerary[]>("/itineraries", { params });
   return data;
 };

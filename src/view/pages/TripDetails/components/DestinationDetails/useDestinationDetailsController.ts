@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTripDetails } from "../../../../../app/hooks/useTripDetails";
 import type { DestinationResponse } from "../../../../../app/services/destinationsService/types";
 import { itinerariesService } from "../../../../../app/services/itinerariesService";
-import type { ItineraryResponse } from "../../../../../app/services/itinerariesService/types";
+import type { Itinerary } from "../../../../../app/services/itinerariesService/types";
 
 export function useDestinationDetailsController(destination: DestinationResponse) {
   const { openItineraryModal } = useTripDetails();
@@ -35,7 +35,7 @@ export function useDestinationDetailsController(destination: DestinationResponse
         }
         acc[dateKey].push(it);
         return acc;
-      }, {} as Record<string, ItineraryResponse[]>)
+      }, {} as Record<string, Itinerary[]>)
     : {};
 
   const handleDateSelect = (date: Date) => {

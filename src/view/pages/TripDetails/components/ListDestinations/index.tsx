@@ -22,7 +22,7 @@ export function ListDestinations() {
       {destinations.length > 0 &&
         destinations.map((destination) => {
           return (
-            <div key={destination.id} className="bg-secondary-50 rounded-2xl p-6 shadow-sm">
+            <div key={destination.id} className="bg-secondary-50 rounded-2xl p-4 md:p-6 shadow-sm">
               <header className="flex justify-between mb-4">
                 <div>
                   <h2 className="text-lg font-bold">
