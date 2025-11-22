@@ -67,6 +67,7 @@ export function useAddExpenseController() {
 
       reset();
       queryClient.invalidateQueries({ queryKey: ["expenses", "all", currentItineraryId] });
+      queryClient.invalidateQueries({ queryKey: ["expenses", "byTrip", trip?.id] });
       toast.success(`Expense added successfully!`);
       closeExpenseModal();
     } catch {

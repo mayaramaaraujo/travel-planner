@@ -23,6 +23,8 @@ export function useListDestinationsController() {
       await mutateAsync(destinationId);
       toast.success("Destination was deleted successfully.");
       queryClient.invalidateQueries({ queryKey: ["destinations", "all", tripId] });
+      queryClient.invalidateQueries({ queryKey: ["expenses", "byTrip", tripId] });
+      queryClient.invalidateQueries({ queryKey: ["trip", tripId] });
     } catch {
       toast.error("Failed to delete destination");
     }

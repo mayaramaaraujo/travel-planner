@@ -12,7 +12,15 @@ import { useTripDetailsController } from "./useTripDetailsController";
 
 export default function TripDetails() {
   const navigate = useNavigate();
-  const { trip, isError, isFetching, openDestinationModal } = useTripDetailsController();
+  const {
+    trip,
+    isError,
+    isFetching,
+    openDestinationModal,
+    isDestinationModalOpen,
+    isExpenseModalOpen,
+    isItineraryModalOpen,
+  } = useTripDetailsController();
 
   if (isFetching) {
     return (
@@ -67,9 +75,9 @@ export default function TripDetails() {
         </div>
       </main>
 
-      <AddDestinationForm />
-      <AddItineraryForm />
-      <AddExpenseForm />
+      {isDestinationModalOpen && <AddDestinationForm />}
+      {isItineraryModalOpen && <AddItineraryForm />}
+      {isExpenseModalOpen && <AddExpenseForm />}
     </div>
   );
 }

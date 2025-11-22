@@ -8,6 +8,6 @@ interface ListItinerariesByTripParams {
 export const listItinerariesByTrip = async (
   params: ListItinerariesByTripParams,
 ): Promise<Itinerary[]> => {
-  const { data } = await httpClient.get<Itinerary[]>("/itineraries", { params });
+  const { data } = await httpClient.get<Itinerary[]>("/itineraries/by-trip", { params });
   return data;
 };

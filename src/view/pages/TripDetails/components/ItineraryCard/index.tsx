@@ -74,17 +74,20 @@ export default function ItineraryCard({ itinerary }: ItineraryCardProps) {
           <p>{itinerary.location}</p>
         </div>
 
-        <div>{itinerary.notes}</div>
+        <div className="text-sm">{itinerary.notes}</div>
         <hr className="text-secondary-500 my-2 md:my-3" />
 
-        {expenses.map((expense) => {
-          return (
-            <div className="flex justify-between text-sm">
-              <span>{expense.description}</span>
-              <strong>{formatCurrency(userLocale, expense.currency, expense.amount)}</strong>
-            </div>
-          );
-        })}
+        {expenses.length > 0 && <h3 className="font-bold text-sm">Expenses</h3>}
+
+        {expenses.length > 0 &&
+          expenses.map((expense) => {
+            return (
+              <div key={expense.id} className="flex justify-between text-xs">
+                <span>{expense.description}</span>
+                <strong>{formatCurrency(userLocale, expense.currency, expense.amount)}</strong>
+              </div>
+            );
+          })}
 
         <Button variant="ghost" onClick={() => openExpenseModal(itinerary.id)}>
           <PlusIcon className="mr-2" />

@@ -1,5 +1,5 @@
 import { PlusIcon } from "@radix-ui/react-icons";
-import { format } from "date-fns";
+import { format, isSameDay } from "date-fns";
 import type { DestinationResponse } from "../../../../../app/services/destinationsService/types";
 import { Button } from "../../../../components/Button";
 import { DateLabel } from "../../../../components/DateLabel";
@@ -22,15 +22,17 @@ export default function DestinationDetails({ destination }: DestinationDetailsPr
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2 bg-secondary-100 rounded-2xl p-2 overflow-x-auto">
-        {days.map((date, day) => (
-          <DateLabel
-            key={`${date}-${day}`}
-            date={date}
-            day={day + 1}
-            selected={selectedDate === date}
-            onDateSelect={() => handleDateSelect(date)}
-          />
-        ))}
+        {days.map((date, day) => {
+          return (
+            <DateLabel
+              key={`${date}-${day}`}
+              date={date}
+              day={day + 1}
+              selected={isSameDay(selectedDate, date)}
+              onDateSelect={() => handleDateSelect(date)}
+            />
+          );
+        })}
       </div>
 
       {!(itinerariesByDate[selectedDateFormatted]?.length > 0) && selectedDate && (

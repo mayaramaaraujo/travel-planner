@@ -3,7 +3,15 @@ import ProgressBar from "../../../../components/ProgressBar";
 import { useTripBudgetController } from "./useTripBudgetController";
 
 export default function TripBudgetCard() {
-  const { destinationsCount, totalDays, totalItineraries, totalBudget } = useTripBudgetController();
+  const {
+    destinationsCount,
+    totalDays,
+    totalItineraries,
+    totalBudget,
+    budgetRemaining,
+    totalSpent,
+    budgetUsed,
+  } = useTripBudgetController();
 
   return (
     <div className="bg-secondary-50 rounded-2xl p-4 md:p-6 shadow-sm">
@@ -19,11 +27,11 @@ export default function TripBudgetCard() {
           </div>
           <div className="flex justify-between">
             <span>Spent</span>
-            <span>EUR 200</span>
+            <span>{totalSpent}</span>
           </div>
           <div className="flex justify-between">
             <span>Remaining</span>
-            <span>EUR 1800</span>
+            <span>{budgetRemaining}</span>
           </div>
         </div>
 
@@ -32,10 +40,10 @@ export default function TripBudgetCard() {
         <div>
           <div className="flex justify-between">
             <p>Budget used</p>
-            <span>40%</span>
+            <span>{budgetUsed}%</span>
           </div>
 
-          <ProgressBar value={50} />
+          <ProgressBar value={Number(budgetUsed)} />
         </div>
 
         <hr />

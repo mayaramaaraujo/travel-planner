@@ -72,6 +72,7 @@ export function useAddDestinationController() {
 
       reset();
       queryClient.invalidateQueries({ queryKey: ["destinations", "all", tripId] });
+      queryClient.invalidateQueries({ queryKey: ["trip", tripId] });
       toast.success(
         `${destination.city}, ${destination.country} destination created successfully!`,
       );
