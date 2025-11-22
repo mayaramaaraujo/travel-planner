@@ -4,8 +4,10 @@ import { formatDateRange } from "../../../app/utils/dates";
 import { Button } from "../../components/Button";
 import { Spinner } from "../../components/Spinner";
 import { AddDestinationForm } from "./components/AddDestinationForm";
+import { AddExpenseForm } from "./components/AddExpenseForm";
 import { AddItineraryForm } from "./components/AddItineraryForm";
 import { ListDestinations } from "./components/ListDestinations";
+import TripBudgetCard from "./components/TripBudgetCard";
 import { useTripDetailsController } from "./useTripDetailsController";
 
 export default function TripDetails() {
@@ -56,11 +58,18 @@ export default function TripDetails() {
         </div>
       </header>
 
-      <main className="flex flex-col m-4 md:mx-8 lg:mx-14">
-        <AddDestinationForm />
-        <AddItineraryForm />
-        <ListDestinations />
+      <main className="flex flex-col md:flex-row gap-4 m-4 md:mx-8 lg:mx-14 min-w-0">
+        <div className="flex-2 min-w-0">
+          <ListDestinations />
+        </div>
+        <div className="flex-1 min-w-0">
+          <TripBudgetCard />
+        </div>
       </main>
+
+      <AddDestinationForm />
+      <AddItineraryForm />
+      <AddExpenseForm />
     </div>
   );
 }

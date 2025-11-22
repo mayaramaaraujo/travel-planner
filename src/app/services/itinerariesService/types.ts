@@ -8,6 +8,7 @@ export interface Itinerary {
   createdAt: Date;
   updatedAt: Date;
   notes: string | null;
+  tripId: string;
   itineraryCategory: {
     id: string;
     name: string;

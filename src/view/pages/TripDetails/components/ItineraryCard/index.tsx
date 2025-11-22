@@ -2,16 +2,21 @@ import {
   CameraIcon,
   ClockIcon,
   HomeIcon,
+  PlusIcon,
   QuestionMarkCircledIcon,
   SewingPinIcon,
 } from "@radix-ui/react-icons";
 import { format } from "date-fns";
+import { useDashboard } from "../../../../../app/hooks/useDashboard";
 import type { Itinerary } from "../../../../../app/services/itinerariesService/types";
 import { cn } from "../../../../../app/utils/cn";
+import { formatCurrency } from "../../../../../app/utils/formatCurrency";
+import { Button } from "../../../../components/Button";
 import { MapPinIcon } from "../../../../components/icons/MapPinIcon";
 import PizzaIcon from "../../../../components/icons/PizzaIcon";
 import PlaneIcon from "../../../../components/icons/PlaneIcon";
 import ShoppingBagIcon from "../../../../components/icons/ShoppingBagIcon";
+import { useItineraryCardController } from "./useItineraryCardController";
 
 interface ItineraryCardProps {
   itinerary: Itinerary;
@@ -28,6 +33,8 @@ export const categoryIcons: Record<string, React.ComponentType<any>> = {
 };
 
 export default function ItineraryCard({ itinerary }: ItineraryCardProps) {
+  const { userLocale } = useDashboard();
+  const { openExpenseModal, expenses } = useItineraryCardController(itinerary.id);
   const Icon = categoryIcons[itinerary.itineraryCategory.name] || categoryIcons.OTHER;
 
   return (
@@ -68,6 +75,21 @@ export default function ItineraryCard({ itinerary }: ItineraryCardProps) {
         </div>
 
         <div>{itinerary.notes}</div>
+        <hr className="text-secondary-500 my-2 md:my-3" />
+
+        {expenses.map((expense) => {
+          return (
+            <div className="flex justify-between text-sm">
+              <span>{expense.description}</span>
+              <strong>{formatCurrency(userLocale, expense.currency, expense.amount)}</strong>
+            </div>
+          );
+        })}
+
+        <Button variant="ghost" onClick={() => openExpenseModal(itinerary.id)}>
+          <PlusIcon className="mr-2" />
+          Add Expense
+        </Button>
       </div>
     </div>
   );
