@@ -44,6 +44,9 @@ export function useNewTripController() {
     control,
   } = useForm<FormData>({
     resolver: zodResolver(schema),
+    defaultValues: {
+      currency: "USD",
+    },
   });
 
   const { isPending, mutateAsync } = useMutation({
@@ -68,11 +71,19 @@ export function useNewTripController() {
     }
   });
 
-  const { data: currencies } = useQuery({
+  const { data: currencies, isLoading: isCurrenciesLoading } = useQuery({
     queryKey: ["currency", "list"],
-    queryFn: () => currencyService.getCurrencySymbols(),
+    queryFn: async () => await currencyService.getCurrencySymbols(),
     staleTime: Infinity,
   });
 
-  return { register, isPending, handleSubmit, errors, control, currencies: currencies ?? [] };
+  return {
+    register,
+    isPending,
+    handleSubmit,
+    errors,
+    control,
+    currencies: currencies ?? [],
+    isCurrenciesLoading,
+  };
 }

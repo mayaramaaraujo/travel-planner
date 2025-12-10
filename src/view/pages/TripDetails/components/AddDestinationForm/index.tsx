@@ -1,7 +1,7 @@
 import { Controller } from "react-hook-form";
 import { Button } from "../../../../components/Button";
+import { ComboBox } from "../../../../components/ComboBox";
 import { DateInput } from "../../../../components/DateInput";
-import { Input } from "../../../../components/Input";
 import { Modal } from "../../../../components/Modal";
 import { TextArea } from "../../../../components/TextArea";
 import { useAddDestinationController } from "./useAddDestinationController";
@@ -16,6 +16,9 @@ export function AddDestinationForm() {
     openDestinationModal,
     closeDestinationModal,
     disabledDates,
+    countries,
+    states,
+    cities,
   } = useAddDestinationController();
 
   return (
@@ -30,9 +33,54 @@ export function AddDestinationForm() {
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-4">
-            <Input {...register("city")} placeholder="City" error={errors.city?.message} />
+            <div className="col-span-2 flex flex-col gap-4">
+              <Controller
+                name="country"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <ComboBox
+                    autoComplete="off"
+                    name={field.name}
+                    placeholder="Country"
+                    value={field.value}
+                    onChange={field.onChange}
+                    error={fieldState.error?.message}
+                    options={countries}
+                  />
+                )}
+              />
 
-            <Input {...register("country")} placeholder="Country" error={errors.country?.message} />
+              <Controller
+                name="state"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <ComboBox
+                    autoComplete=""
+                    name={field.name}
+                    placeholder="State"
+                    value={field.value}
+                    onChange={field.onChange}
+                    error={fieldState.error?.message}
+                    options={states}
+                  />
+                )}
+              />
+
+              <Controller
+                name="city"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <ComboBox
+                    name={field.name}
+                    placeholder="City"
+                    value={field.value}
+                    onChange={field.onChange}
+                    error={fieldState.error?.message}
+                    options={cities}
+                  />
+                )}
+              />
+            </div>
 
             <Controller
               name="startDate"

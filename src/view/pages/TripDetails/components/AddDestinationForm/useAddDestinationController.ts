@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { endOfDay, startOfDay } from "date-fns";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { Matcher } from "react-day-picker";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
@@ -10,8 +10,20 @@ import { useTripDetails } from "../../../../../app/hooks/useTripDetails";
 import { destinationsService } from "../../../../../app/services/destinationsService";
 import type { CreateDestinationParams } from "../../../../../app/services/destinationsService/createDestination";
 
+import statesAndCitiesJson from "../../../../../assets/data/cities.json";
+import countries from "../../../../../assets/data/countries.json";
+
+type City = {
+  name: string;
+  state_name: string;
+  country_name: string;
+};
+
+const statesAndCities = statesAndCitiesJson as unknown as City[];
+
 const destinationSchema = z.object({
   city: z.string().min(1),
+  state: z.string().min(1),
   country: z.string().min(1),
   startDate: z.date(),
   endDate: z.date(),
@@ -47,6 +59,7 @@ export function useAddDestinationController() {
     handleSubmit: hookFormHandleSubmit,
     reset,
     control,
+    watch,
   } = useForm<DestinationFormData>({
     resolver: zodResolver(destinationSchema),
   });
@@ -82,6 +95,37 @@ export function useAddDestinationController() {
     }
   });
 
+  const selectedCountry = watch("country");
+  const selectedState = watch("state");
+
+  const states = useMemo<{ name: string; emoji?: string }[]>(() => {
+    if (!selectedCountry) return [];
+
+    const stateSet = new Set<string>();
+
+    for (const item of statesAndCities) {
+      if (item.country_name === selectedCountry) {
+        stateSet.add(item.state_name);
+      }
+    }
+
+    return Array.from(stateSet).map((name) => ({ name }));
+  }, [selectedCountry]);
+
+  const cities = useMemo<{ name: string; emoji?: string }[]>(() => {
+    if (!selectedState) return [];
+
+    const citySet = new Set<string>();
+
+    for (const item of statesAndCities) {
+      if (item.state_name === selectedState) {
+        citySet.add(item.name);
+      }
+    }
+
+    return Array.from(citySet).map((name) => ({ name }));
+  }, [selectedState]);
+
   return {
     data,
     isFetching,
@@ -95,5 +139,8 @@ export function useAddDestinationController() {
     register,
     openDestinationModal,
     closeDestinationModal,
+    countries,
+    states,
+    cities,
   };
 }

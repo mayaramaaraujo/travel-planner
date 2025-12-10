@@ -11,7 +11,8 @@ import { useNewTripController } from "./useNewTripController";
 
 export default function NewTrip() {
   const navigate = useNavigate();
-  const { register, isPending, handleSubmit, errors, control, currencies } = useNewTripController();
+  const { register, isPending, handleSubmit, errors, control, currencies, isCurrenciesLoading } =
+    useNewTripController();
 
   return (
     <div className="flex flex-col gap-4 m-3 md:mx-8 lg:mx-14">
@@ -73,6 +74,7 @@ export default function NewTrip() {
                       value: currency.code,
                     };
                   })}
+                  disabled={isCurrenciesLoading}
                 />
               )}
             />
